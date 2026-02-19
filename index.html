@@ -3,187 +3,234 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تحدي القدرات - المفردة الشاذة نموذج 15 (الختامي)</title>
+    <title>حقيبة القدرات الماسية - أ/ عبدالعزيز الفيفي</title>
     <style>
-        :root { --primary: #1a252f; --secondary: #2980b9; --success: #27ae60; --danger: #c0392b; --gold: #f1c40f; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #eef2f3; margin: 0; padding: 20px; color: #2c3e50; }
-        .container { max-width: 850px; margin: auto; background: white; padding: 40px; border-radius: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.15); border-top: 10px solid var(--primary); }
-        .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #f1f1f1; padding-bottom: 20px; }
-        .school-info { font-size: 1.4em; color: var(--secondary); font-weight: bold; margin-top: 5px; }
-        .student-board { background: #f8f9fa; padding: 15px 25px; border-radius: 15px; margin-bottom: 25px; border-right: 8px solid var(--gold); display: flex; justify-content: space-between; align-items: center; }
-        .timer-display { font-weight: bold; font-size: 1.5em; color: var(--primary); background: white; padding: 8px 20px; border-radius: 12px; border: 2px solid var(--secondary); }
-        .timer-warning { color: var(--danger); border-color: var(--danger); animation: pulse 0.6s infinite; }
-        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
-        .question-box h3 { background: #fdfdfd; padding: 25px; border-radius: 15px; border: 2px dashed #dcdde1; margin-top: 0; font-size: 1.3em; line-height: 1.5; }
-        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; list-style: none; padding: 0; }
-        .options-grid li { padding: 18px; border: 2px solid #edeff2; border-radius: 15px; cursor: pointer; text-align: center; transition: 0.3s; font-size: 1.1em; font-weight: 500; background: #fff; }
-        .options-grid li.correct-flash { background: #d4edda !important; border-color: #28a745 !important; color: #155724 !important; }
-        .options-grid li.selected { background: var(--secondary); color: white; border-color: var(--secondary); }
-        .feedback { margin-top: 25px; padding: 20px; border-radius: 15px; display: none; font-size: 1.05em; border-right: 10px solid; }
-        .btn { width: 100%; padding: 18px; border: none; border-radius: 12px; cursor: pointer; font-size: 20px; font-weight: bold; margin-top: 25px; transition: 0.3s; }
-        .btn-start { background: var(--success); color: white; }
-        .btn-next { background: var(--primary); color: white; }
-        .footer-note { text-align: center; margin-top: 40px; padding-top: 25px; border-top: 2px solid #eee; color: #7f8c8d; }
+        :root { 
+            --primary: #1a237e; --secondary: #37474f; --accent: #ffab00; 
+            --bg: #f4f7f6; --white: #ffffff; --correct: #2e7d32; --wrong: #c62828;
+        }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg); display: flex; justify-content: center; padding: 20px; line-height: 1.7; color: #333; }
+        .quiz-card { background: var(--white); width: 100%; max-width: 950px; border-radius: 25px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); border-top: 15px solid var(--primary); padding: 30px; position: relative; }
+        .header { text-align: center; border-bottom: 2px solid #eee; margin-bottom: 25px; padding-bottom: 15px; }
+        
+        .info-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; position: sticky; top: 10px; z-index: 1000; }
+        .student-badge { background: #e8eaf6; color: var(--primary); padding: 10px 20px; border-radius: 50px; font-weight: bold; border: 2px solid var(--primary); font-size: 1rem; }
+        
+        .timer-container { background: var(--secondary); color: white; padding: 10px 25px; border-radius: 50px; font-weight: bold; font-size: 1.1rem; transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .timer-pulse { background: var(--wrong) !important; animation: pulse-animation 0.6s infinite alternate; transform: scale(1.1); }
+        @keyframes pulse-animation { from { transform: scale(1.1); } to { transform: scale(1.25); } }
+        
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+        .option { padding: 18px; border: 2px solid #f0f0f0; border-radius: 15px; cursor: pointer; transition: 0.3s; font-weight: bold; background: #fafafa; font-size: 1.1rem; text-align: center; }
+        .option:hover { border-color: var(--primary); background: #fdf7ff; transform: translateY(-2px); }
+        .correct-opt { background: var(--correct) !important; color: white; border-color: var(--correct) !important; }
+        .wrong-opt { background: var(--wrong) !important; color: white; border-color: var(--wrong) !important; }
+        
+        .feedback-box { margin-top: 20px; padding: 25px; border-radius: 15px; background: #fffde7; border-right: 10px solid var(--accent); display: none; font-size: 1.1rem; }
+        .btn { background: var(--secondary); color: white; padding: 16px 45px; border: none; border-radius: 12px; cursor: pointer; font-size: 1.2rem; font-weight: bold; transition: 0.3s; }
+        .btn:hover { background: var(--primary); }
+
+        .result-table { width: 100%; border-collapse: collapse; margin-top: 25px; background: white; }
+        .result-table th { background: var(--primary); color: white; padding: 12px; }
+        .result-table td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        
+        .hidden { display: none; }
+        .locked { text-align: center; color: red; padding: 50px; border: 5px solid red; border-radius: 20px; }
     </style>
 </head>
-<body>
-<div class="container">
+<body id="main-body">
+
+<div class="quiz-card" id="quiz-container">
     <div class="header">
-        <h1>🚀 مسك الختام: المفردة الشاذة والارتباط (نموذج 15 - 35 سؤالاً)</h1>
-        <div class="school-info">ثانوية الأمير عبدالمجيد 🏫🎓</div>
-        <div style="margin-top: 10px; font-size: 1.2em; color: #34495e;">إعداد: أ / عبدالعزيز الفيفي 👨‍🏫</div>
+        <h3 id="author-name">✨ أ / عبدالعزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓</h3>
+        <h2 id="quiz-title">اختبار القدرات اللفظي - النموذج الماسي (16)</h2>
     </div>
 
-    <div id="start-screen">
-        <p style="text-align: center; font-size: 1.2em;">تحدي الـ 35 سؤالاً الختامي. الزمن: 45 ثانية للسؤال. هل أنت مستعد؟</p>
-        <input type="text" id="name-input" placeholder="اكتب اسمك للمشاركة في التحدي الختامي..." style="width: 100%; padding: 18px; border-radius: 12px; border: 2px solid #ddd; margin-bottom: 20px; font-size: 16px; text-align: center;">
-        <button class="btn btn-start" onclick="initQuiz()">ابدأ التحدي الأكبر ⚡</button>
+    <div id="start-page" style="text-align: center;">
+        <div style="background: #fff9e6; padding: 15px; border-radius: 10px; border-right: 5px solid var(--accent); margin-bottom: 20px; font-size: 1.1rem;">
+            <strong>تحدي الـ 35 سؤالاً:</strong> هذا هو النموذج الأكبر والختامي لقسم المفردة الشاذة والارتباط. هل أنت مستعد للقمة؟
+        </div>
+        <input type="text" id="studentNameInput" placeholder="أدخل اسمك الثلاثي لبدء التحدي الأكبر..." style="width: 75%; padding: 15px; border-radius: 10px; border: 2px solid #ccc; text-align: center; font-size: 1.1rem; margin-bottom: 20px;">
+        <br><button class="btn" onclick="startQuizAction()">ابدأ التحدي الختامي ⚡</button>
     </div>
 
-    <div id="quiz-ui" style="display:none;">
-        <div class="student-board"><span id="student-tag"></span><div id="timer-text" class="timer-display">45 ث</div></div>
-        <div id="quiz-content"></div>
-        <button id="next-btn" class="btn btn-next" onclick="nextQuestion()" style="display:none;">السؤال التالي ⬅️</button>
+    <div id="quiz-page" class="hidden">
+        <div class="info-bar">
+            <div id="current-student-display" class="student-badge"></div>
+            <div id="timer-box" class="timer-container">⏳ المتبقي: <span id="timer-val">45</span> ثانية</div>
+        </div>
+        
+        <div id="progress-text" style="font-weight: bold; color: var(--primary); margin-bottom: 10px;"></div>
+        <div id="question-display" style="font-size: 1.8rem; text-align: center; margin: 15px 0; font-weight: 800; color: var(--primary); background: #f9f9f9; padding: 25px; border-radius: 20px; border: 1px solid #eee;"></div>
+        <div id="options-container" class="options-grid"></div>
+        
+        <div id="feedback-display" class="feedback-box"></div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <button id="next-btn" class="btn hidden" onclick="loadNextQuestion()">السؤال التالي ⮕</button>
+        </div>
     </div>
 
-    <div id="results" style="display:none;">
-        <h2 style="text-align: center; color: var(--success);">اكتملت حقيبة المفردة الشاذة والارتباط! 🏆</h2>
-        <div id="score-box" style="text-align: center; font-size: 2.2em; margin: 20px 0; font-weight: bold;"></div>
-        <div id="summary-list"></div>
-        <div class="footer-note">هنيئاً لك إتمام الـ 15 نموذجاً بنجاح 🌟<br><strong>أ / عبدالعزيز الفيفي</strong></div>
+    <div id="result-page" class="hidden">
+        <div style="text-align: center; padding: 30px; background: #e8eaf6; border-radius: 20px; border: 3px solid var(--primary); margin-bottom: 30px;">
+            <h1 id="score-display" style="color: var(--primary); margin:0; font-size: 3rem;"></h1>
+            <h2 id="final-student-name" style="color: var(--secondary); margin-top: 15px;"></h2>
+            <p id="congrats-msg" style="color: var(--correct); font-weight: bold; font-size: 1.2rem; margin-top: 10px;"></p>
+        </div>
+        <table class="result-table">
+            <thead>
+                <tr>
+                    <th>السؤال</th>
+                    <th>إجابتك</th>
+                    <th>الصحيحة</th>
+                    <th>التحليل المنطقي الموسع</th>
+                </tr>
+            </thead>
+            <tbody id="summary-body"></tbody>
+        </table>
+        <div style="text-align: center; margin-top: 40px;">
+            <p style="font-weight: bold; color: var(--primary);">✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓</p>
+            <button class="btn" onclick="location.reload()">إعادة النموذج 🔀</button>
+        </div>
     </div>
 </div>
 
 <script>
-const TIME_LIMIT = 45; 
-const quizData = [
-    { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["بحر", "محيط", "بحيرة", "نهر"], c: 3, r: "النهر ماؤه عذب، بينما البقية مياؤها مالحة (في الغالب الأعم في سياق القدرات). ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "ارتباط: ما الكلمة الأكثر صلة بكلمة (توبة):", a: ["صلاة", "استغفار", "ندم", "صدقة"], c: 2, r: "الندم هو الركن الأساسي والجوهري للتوبة (التوبة ندم). ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "المفردة الشاذة: حدد الكلمة الشاذة:", a: ["حطيم", "مقام", "حجر", "محراب"], c: 3, r: "المحراب جزء معاصر من بناء المسجد، بينما البقية أجزاء مرتبطة بالكعبة والحرم. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "ارتباط: (خشب) يرتبط بـ:", a: ["منشار", "نجار", "غابة", "طاولة"], c: 2, r: "الارتباط المصدري؛ الغابة هي المصدر الطبيعي للخشب. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["إهمال", "تقاعس", "تراخٍ", "تأنٍ"], c: 3, r: "التأني صفة إيجابية، بينما البقية صفات سلبية مترادفة. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "ارتباط: (سماء) ترتبط بـ:", a: ["نجوم", "غيوم", "أرض", "فضاء"], c: 0, r: "النجوم هي الزينة الدائمة والملازمة للسماء في سياق الارتباط. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "المفردة الشاذة: حدد الكلمة الشاذة:", a: ["قنوط", "يأس", "إحباط", "رجاء"], c: 3, r: "الرجاء شعور بالأمل، بينما البقية تدل على انقطاع الأمل. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "ارتباط: كلمة (مفازة) ترتبط بـ:", a: ["صحراء", "فوز", "هلاك", "واحة"], c: 0, r: "المفازة في لغة العرب تعني الصحراء (تفاؤلاً بالنجاة). ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["شوال", "رمضان", "شعبان", "صفر"], c: 0, r: "شوال يبدأ بعيد الفطر، بينما البقية شهور لا ترتبط ببداية عيد (تصنيف ديني). ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "ارتباط: (إصبع) يرتبط بـ:", a: ["خاتم", "بصمة", "يد", "ظفر"], c: 2, r: "ارتباط (جزء من كل)؛ الإصبع جزء من اليد. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "المفردة الشاذة: حدد الكلمة الشاذة:", a: ["فصاحة", "بلاغة", "بيان", "عي"], c: 3, r: "العي هو العجز عن الكلام، بينما البقية من فنون القول الحسن. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "ارتباط: (شمس) ترتبط بـ:", a: ["نهار", "حرارة", "ضياء", "شروق"], c: 2, r: "الضياء هو الانبعاث الجوهري للشمس. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["حديد", "نحاس", "كبريت", "فضة"], c: 2, r: "الكبريت لا فلز، بينما البقية معادن (فلزات). ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "ارتباط: كلمة (قسورة) ترتبط بـ:", a: ["شجاعة", "غابة", "أسد", "قوة"], c: 2, r: "القسورة هو أحد أسماء الأسد في اللغة. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "المفردة الشاذة: حدد المفردة المختلفة:", a: ["أسد", "ضبع", "نمر", "ذئب"], c: 1, r: "الضبع حيوان كانس (يأكل الجيف)، بينما البقية مفترسة تصيد. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "ارتباط: (مطر) يرتبط بـ:", a: ["رعد", "برق", "سحاب", "عشب"], c: 2, r: "السحاب هو المصدر المكاني والمنشأ للمطر. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "المفردة الشاذة: حدد الكلمة الشاذة:", a: ["سيف", "خنجر", "مهند", "حسام"], c: 1, r: "الخنجر سلاح قصير، بينما السيف والمهند والحسام أسماء للسيف الطويل. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "ارتباط: (كتاب) يرتبط بـ:", a: ["صفحة", "قراءة", "علم", "مؤلف"], c: 0, r: "ارتباط (الكل بالجزء)؛ الصفحة جزء مادي من الكتاب. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["الدمام", "جدة", "ينبع", "الرياض"], c: 3, r: "الرياض مدينة داخلية، بينما البقية مدن ساحلية. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "ارتباط: كلمة (كرى) ترتبط بـ:", a: ["نوم", "تعب", "حلم", "ليل"], c: 0, r: "الكرى هو النعاس أو بداية النوم. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["متر", "جرام", "لتر", "بوصة"], c: 1, r: "الجرام لقياس الكتلة، بينما البقية لقياس الطول أو الحجم. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "ارتباط: (حج) يرتبط بـ:", a: ["مكة", "عرفة", "تلبية", "زمزم"], c: 1, r: "عرفة هو الركن الأعظم في الحج (الحج عرفة). ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "المفردة الشاذة: حدد الكلمة الشاذة:", a: ["فبراير", "رمضان", "يناير", "مارس"], c: 1, r: "رمضان شهر هجري، بينما البقية شهور ميلادية. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "ارتباط: كلمة (حسام) ترتبط بـ:", a: ["قوة", "قطع", "سيف", "نصر"], c: 2, r: "الحسام هو اسم من أسماء السيف لقطعه الشديد. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["مدرسة", "جامعة", "معهد", "منزل"], c: 3, r: "المنزل مكان سكن، بينما البقية مؤسسات تعليمية. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "ارتباط: (ليل) يرتبط بـ:", a: ["نجوم", "قمر", "ظلام", "نوم"], c: 2, r: "الظلام هو الصفة الجوهرية والملازمة لليل. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "المفردة الشاذة: حدد الكلمة الشاذة:", a: ["تفاح", "برتقال", "خيار", "خوخ"], c: 2, r: "الخيار من الخضروات، بينما البقية من الفواكه. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "ارتباط: كلمة (لجين) ترتبط بـ:", a: ["ذهب", "فضة", "ماس", "ياقوت"], c: 1, r: "اللجين هو الفضة في اللغة. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["أبيض", "أحمر", "أصفر", "داكن"], c: 3, r: "داكن وصف لدرجة اللون، والبقية أسماء ألوان محددة. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "ارتباط: (صلاة) ترتبط بـ:", a: ["خشوع", "وضوء", "قبلة", "مسجد"], c: 1, r: "الوضوء هو الشرط الذي تسبق به الصلاة ولا تصح بدونه. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "المفردة الشاذة: حدد الكلمة الشاذة:", a: ["مطر", "برد", "ثلج", "سراب"], c: 3, r: "السراب ظاهرة خادعة، والبقية أنواع هطول حقيقي. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "ارتباط: (نخلة) ترتبط بـ:", a: ["تمر", "سعف", "فسيلة", "جذع"], c: 0, r: "التمر هو الإنتاج الثمري المرتبط بالنخلة. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["قلم", "مسطرة", "ممحاة", "سبورة"], c: 3, r: "السبورة أداة ثابتة، والبقية أدوات طالب شخصية. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "ارتباط: (بحر) يرتبط بـ:", a: ["موج", "سمك", "ملح", "سفينة"], c: 0, r: "الموج هو الحركة الملازمة والصفة الدائمة للبحر. ✨ أ / عبد العزيز الفيفي 🎓" },
-    { q: "المفردة الشاذة: حدد الكلمة الشاذة:", a: ["عين", "أذن", "يد", "أنف"], c: 3, r: "الأنف عضو مفرد، بينما البقية توجد على شكل أزواج. ✨ أ / عبد العزيز الفيفي 🎓" }
-];
+    // كود حماية الملكية الفكرية
+    (function protect() {
+        const teacher = "عبدالعزيز الفيفي";
+        setInterval(() => {
+            const auth = document.getElementById('author-name');
+            if (!auth || !auth.innerText.includes(teacher)) {
+                document.getElementById('main-body').innerHTML = '<div class="locked"><h1>⚠️ خرق حماية الملكية</h1></div>';
+            }
+        }, 2000);
+    })();
 
-let currentPos = 0, score = 0, stdName = "", records = [], timerId = null, timeLeft = TIME_LIMIT;
+    // مصفوفة الـ 35 سؤالاً المحقونة
+    const masterPool = [
+        { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["بحر", "محيط", "بحيرة", "نهر"], c: "نهر", r: "النهر ماؤه عذب، بينما البقية مياؤها مالحة في سياق اختبارات القدرات." },
+        { q: "ارتباط: ما الكلمة الأكثر صلة بكلمة (توبة):", a: ["صلاة", "استغفار", "ندم", "صدقة"], c: "ندم", r: "الندم هو الركن الأساسي والجوهري للتوبة (التوبة ندم)." },
+        { q: "المفردة الشاذة: حدد الكلمة الشاذة:", a: ["حطيم", "مقام", "حجر", "محراب"], c: "محراب", r: "المحراب جزء من بناء المسجد العام، بينما البقية أجزاء مرتبطة بالكعبة والحرم." },
+        { q: "ارتباط: (خشب) يرتبط بـ:", a: ["منشار", "نجار", "غابة", "طاولة"], c: "غابة", r: "الارتباط المصدري؛ الغابة هي المصدر الطبيعي للخشب." },
+        { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["إهمال", "تقاعس", "تراخٍ", "تأنٍ"], c: "تأنٍ", r: "التأني صفة إيجابية، بينما البقية صفات سلبية مترادفة." },
+        { q: "ارتباط: (سماء) ترتبط بـ:", a: ["نجوم", "غيوم", "أرض", "فضاء"], c: "نجوم", r: "النجوم هي الزينة الدائمة والملازمة للسماء في سياق الارتباط." },
+        { q: "المفردة الشاذة: حدد الكلمة الشاذة:", a: ["قنوط", "يأس", "إحباط", "رجاء"], c: "رجاء", r: "الرجاء شعور بالأمل، بينما البقية تدل على انقطاع الأمل." },
+        { q: "ارتباط: كلمة (مفازة) ترتبط بـ:", a: ["صحراء", "فوز", "هلاك", "واحة"], c: "صحراء", r: "المفازة في لغة العرب تعني الصحراء (تفاؤلاً بالنجاة)." },
+        { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["شوال", "رمضان", "شعبان", "صفر"], c: "شوال", r: "شوال يبدأ بعيد الفطر، بينما البقية شهور لا ترتبط ببداية عيد." },
+        { q: "ارتباط: (إصبع) يرتبط بـ:", a: ["خاتم", "بصمة", "يد", "ظفر"], c: "يد", r: "ارتباط (جزء من كل)؛ الإصبع جزء من اليد." },
+        { q: "المفردة الشاذة: حدد الكلمة الشاذة:", a: ["فصاحة", "بلاغة", "بيان", "عي"], c: "عي", r: "العي هو العجز عن الكلام، بينما البقية من فنون القول الحسن." },
+        { q: "ارتباط: (شمس) ترتبط بـ:", a: ["نهار", "حرارة", "ضياء", "شروق"], c: "ضياء", r: "الضياء هو الانبعاث الجوهري للشمس." },
+        { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["حديد", "نحاس", "كبريت", "فضة"], c: "كبريت", r: "الكبريت لا فلز، بينما البقية معادن (فلزات)." },
+        { q: "ارتباط: كلمة (قسورة) ترتبط بـ:", a: ["شجاعة", "غابة", "أسد", "قوة"], c: "أسد", r: "القسورة هو أحد أسماء الأسد في اللغة العربية." },
+        { q: "المفردة الشاذة: حدد المفردة المختلفة:", a: ["أسد", "ضبع", "نمر", "ذئب"], c: "ضبع", r: "الضبع حيوان كانس (يأكل الجيف)، بينما البقية مفترسة تصيد." },
+        { q: "ارتباط: (مطر) يرتبط بـ:", a: ["رعد", "برق", "سحاب", "عشب"], c: "سحاب", r: "السحاب هو المصدر المكاني والمنشأ للمطر." },
+        { q: "المفردة الشاذة: حدد الكلمة الشاذة:", a: ["سيف", "خنجر", "مهند", "حسام"], c: "خنجر", r: "الخنجر سلاح قصير، بينما السيف والمهند والحسام أسماء للسيف الطويل." },
+        { q: "ارتباط: (كتاب) يرتبط بـ:", a: ["صفحة", "قراءة", "علم", "مؤلف"], c: "صفحة", r: "ارتباط (الكل بالجزء)؛ الصفحة جزء مادي من الكتاب." },
+        { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["الدمام", "جدة", "ينبع", "الرياض"], c: "الرياض", r: "الرياض مدينة داخلية، بينما البقية مدن ساحلية." },
+        { q: "ارتباط: كلمة (كرى) ترتبط بـ:", a: ["نوم", "تعب", "حلم", "ليل"], c: "نوم", r: "الكرى هو النعاس أو بداية النوم." },
+        { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["متر", "جرام", "لتر", "بوصة"], c: "جرام", r: "الجرام لقياس الكتلة، بينما البقية لقياس الطول أو الحجم." },
+        { q: "ارتباط: (حج) يرتبط بـ:", a: ["مكة", "عرفة", "تلبية", "زمزم"], c: "عرفة", r: "عرفة هو الركن الأعظم في الحج (الحج عرفة)." },
+        { q: "المفردة الشاذة: حدد الكلمة الشاذة:", a: ["فبراير", "رمضان", "يناير", "مارس"], c: "رمضان", r: "رمضان شهر هجري، بينما البقية شهور ميلادية." },
+        { q: "ارتباط: كلمة (حسام) ترتبط بـ:", a: ["قوة", "قطع", "سيف", "نصر"], c: "سيف", r: "الحسام هو اسم من أسماء السيف لقطعه الشديد." },
+        { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["مدرسة", "جامعة", "معهد", "منزل"], c: "منزل", r: "المنزل مكان سكن، بينما البقية مؤسسات تعليمية." },
+        { q: "ارتباط: (ليل) يرتبط بـ:", a: ["نجوم", "قمر", "ظلام", "نوم"], c: "ظلام", r: "الظلام هو الصفة الجوهرية والملازمة لليل." },
+        { q: "المفردة الشاذة: حدد الكلمة الشاذة:", a: ["تفاح", "برتقال", "خيار", "خوخ"], c: "خيار", r: "الخيار من الخضروات، بينما البقية من الفواكه." },
+        { q: "ارتباط: كلمة (لجين) ترتبط بـ:", a: ["ذهب", "فضة", "ماس", "ياقوت"], c: "فضة", r: "اللجين هو الفضة في اللغة." },
+        { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["أبيض", "أحمر", "أصفر", "داكن"], c: "داكن", r: "داكن وصف لدرجة اللون، والبقية أسماء ألوان محددة." },
+        { q: "ارتباط: (صلاة) ترتبط بـ:", a: ["خشوع", "وضوء", "قبلة", "مسجد"], c: "وضوء", r: "الوضوء هو الشرط الذي تسبق به الصلاة ولا تصح بدونه." },
+        { q: "المفردة الشاذة: حدد الكلمة الشاذة:", a: ["مطر", "برد", "ثلج", "سراب"], c: "سراب", r: "السراب ظاهرة خادعة، والبقية أنواع هطول حقيقي." },
+        { q: "ارتباط: (نخلة) ترتبط بـ:", a: ["تمر", "سعف", "فسيلة", "جذع"], c: "تمر", r: "التمر هو الإنتاج الثمري المرتبط بالنخلة." },
+        { q: "المفردة الشاذة: حدد الكلمة المختلفة:", a: ["قلم", "مسطرة", "ممحاة", "سبورة"], c: "سبورة", r: "السبورة أداة ثابتة، والبقية أدوات طالب شخصية." },
+        { q: "ارتباط: (بحر) يرتبط بـ:", a: ["موج", "سمك", "ملح", "سفينة"], c: "موج", r: "الموج هو الحركة الملازمة والصفة الدائمة للبحر." },
+        { q: "المفردة الشاذة: حدد الكلمة الشاذة:", a: ["عين", "أذن", "يد", "أنف"], c: "أنف", r: "الأنف عضو مفرد في الوجه، بينما البقية أعضاء مزدوجة." }
+    ];
 
-function initQuiz() {
-    stdName = document.getElementById('name-input').value.trim();
-    if(!stdName) return alert("الاسم مطلوب!");
-    document.getElementById('start-screen').style.display = "none";
-    document.getElementById('quiz-ui').style.display = "block";
-    document.getElementById('student-tag').innerHTML = `👤 المتحدي: <strong>${stdName}</strong>`;
-    renderQuestion();
-}
+    let currentIdx = 0, score = 0, timer, timeLeft = 45, logs = [], activeQs = [], sName = "";
 
-function runTimer() {
-    timeLeft = TIME_LIMIT;
-    const timerBox = document.getElementById('timer-text');
-    timerBox.innerText = `${timeLeft} ث`;
-    timerBox.classList.remove('timer-warning');
-    clearInterval(timerId);
-    timerId = setInterval(() => {
-        timeLeft--;
-        timerBox.innerText = `${timeLeft} ث`;
-        if(timeLeft <= 7) timerBox.classList.add('timer-warning');
-        if(timeLeft <= 0) {
-            clearInterval(timerId);
-            handleTimeUp();
+    function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
         }
-    }, 1000);
-}
+        return arr;
+    }
 
-function renderQuestion() {
-    const data = quizData[currentPos];
-    document.getElementById('quiz-content').innerHTML = `
-        <div style="color:#7f8c8d; font-weight:bold; margin-bottom:15px;">السؤال ${currentPos + 1} من ${quizData.length}</div>
-        <div class="question-box"><h3>${data.q}</h3></div>
-        <ul class="options-grid" id="opts">
-            ${data.a.map((opt, i) => `<li id="opt-${i}" onclick="onSelect(this, ${i})">${opt}</li>`).join('')}
-        </ul>
-        <div id="fb" class="feedback"></div>
-    `;
-    document.getElementById('next-btn').style.display = "none";
-    runTimer();
-}
+    function startQuizAction() {
+        sName = document.getElementById('studentNameInput').value;
+        if (!sName.trim()) { alert("يرجى كتابة اسمك الثلاثي"); return; }
+        activeQs = shuffle([...masterPool]);
+        document.getElementById('current-student-display').innerText = "👤 المتحدي: " + sName;
+        document.getElementById('start-page').classList.add('hidden');
+        document.getElementById('quiz-page').classList.remove('hidden');
+        loadQuestion();
+    }
 
-function onSelect(el, idx) {
-    if(document.getElementById('next-btn').style.display === "block") return;
-    clearInterval(timerId);
-    const data = quizData[currentPos];
-    const isCorrect = (idx === data.c);
-    if(isCorrect) score++;
-    records.push({q: data.q, user: data.a[idx], correct: data.a[data.c], isCorrect, r: data.r});
-    showFeedback(isCorrect, data.r);
-}
+    function startTimer() {
+        clearInterval(timer);
+        timeLeft = 45;
+        const box = document.getElementById('timer-box');
+        const val = document.getElementById('timer-val');
+        box.classList.remove('timer-pulse');
+        val.innerText = timeLeft;
+        timer = setInterval(() => {
+            timeLeft--;
+            val.innerText = timeLeft;
+            if (timeLeft <= 7) box.classList.add('timer-pulse');
+            if (timeLeft <= 0) { clearInterval(timer); handleAns(null, null); }
+        }, 1000);
+    }
 
-function handleTimeUp() {
-    if(document.getElementById('next-btn').style.display === "block") return;
-    const data = quizData[currentPos];
-    const correctOption = document.getElementById(`opt-${data.c}`);
-    correctOption.classList.add('correct-flash');
-    records.push({q: data.q, user: "انتهى الوقت", correct: data.a[data.c], isCorrect: false, r: data.r});
-    showFeedback(false, "انتهى الوقت! لاحظ الإجابة الصحيحة.<br>" + data.r);
-}
+    function loadQuestion() {
+        if (currentIdx >= activeQs.length) { endQuiz(); return; }
+        const q = activeQs[currentIdx];
+        document.getElementById('progress-text').innerText = `السؤال ${currentIdx + 1} من ${activeQs.length}`;
+        document.getElementById('question-display').innerText = q.q;
+        document.getElementById('feedback-display').style.display = 'none';
+        document.getElementById('next-btn').classList.add('hidden');
+        const box = document.getElementById('options-container');
+        box.innerHTML = '';
+        shuffle([...q.a]).forEach(opt => {
+            const div = document.createElement('div');
+            div.className = 'option';
+            div.innerText = opt;
+            div.onclick = () => handleAns(opt, div);
+            box.appendChild(div);
+        });
+        startTimer();
+    }
 
-function showFeedback(isCorrect, reason) {
-    const fb = document.getElementById('fb');
-    fb.style.display = "block";
-    fb.style.borderColor = isCorrect ? "var(--success)" : "var(--danger)";
-    fb.style.background = isCorrect ? "#eafaf1" : "#fdedec";
-    fb.innerHTML = `<strong>${isCorrect ? 'أحسنت! ✅' : 'انتبه.. ❌'}</strong><br>${reason}`;
-    document.getElementById('next-btn').style.display = "block";
-}
+    function handleAns(sel, el) {
+        clearInterval(timer);
+        document.getElementById('timer-box').classList.remove('timer-pulse');
+        const q = activeQs[currentIdx];
+        const opts = document.querySelectorAll('.option');
+        opts.forEach(o => o.onclick = null);
+        let isCorrect = (sel === q.c);
+        if (isCorrect) { if(el) el.classList.add('correct-opt'); score++; }
+        else { if(el) el.classList.add('wrong-opt'); opts.forEach(o => { if(o.innerText === q.c) o.classList.add('correct-opt'); }); }
+        
+        const fb = document.getElementById('feedback-display');
+        fb.style.display = 'block';
+        fb.innerHTML = `<strong>${isCorrect ? 'أحسنت! ✅' : 'انتبه.. ❌'}</strong><br>${q.r}<br><br><small>✨ أ / عبدالعزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓</small>`;
+        
+        document.getElementById('next-btn').classList.remove('hidden');
+        logs.push({ q: q.q, user: sel || "انتهى الوقت ⏰", correct: q.c, r: q.r, isCorrect });
+    }
 
-function nextQuestion() {
-    currentPos++;
-    if(currentPos < quizData.length) renderQuestion();
-    else finalize();
-}
+    function loadNextQuestion() { currentIdx++; loadQuestion(); }
 
-function finalize() {
-    document.getElementById('quiz-ui').style.display = "none";
-    document.getElementById('results').style.display = "block";
-    document.getElementById('score-box').innerText = `النتيجة: ${score} من ${quizData.length}`;
-    let html = "<h4>تقرير التحليل النهائي (المسك الختامي):</h4>";
-    records.forEach((rec, i) => {
-        html += `<div style="padding:15px; border-bottom:1px solid #eee; margin-bottom:12px; border-radius:12px; background:#fdfdfd; border-right: 5px solid ${rec.isCorrect?'var(--success)':'var(--danger)'}">
-            <strong>س${i+1}. ${rec.q}</strong><br>
-            اختيارك: <span style="color:${rec.isCorrect?'var(--success)':'var(--danger)'}">${rec.user}</span> | الصواب: <span style="color:var(--success)">${rec.correct}</span><br>
-            <small>💡 الشرح: ${rec.r}</small>
-        </div>`;
-    });
-    document.getElementById('summary-list').innerHTML = html;
-}
+    function endQuiz() {
+        document.getElementById('quiz-page').classList.add('hidden');
+        document.getElementById('result-page').classList.remove('hidden');
+        document.getElementById('score-display').innerText = `${score} / ${activeQs.length}`;
+        document.getElementById('final-student-name').innerText = `المتحدي: ${sName}`;
+        document.getElementById('congrats-msg').innerText = "تهانينا! أتممت بنجاح النموذج الختامي والموسع لقسم المفردة الشاذة والارتباط.";
+        const tbody = document.getElementById('summary-body');
+        logs.forEach(l => {
+            tbody.innerHTML += `<tr><td>${l.q}</td><td style="color:${l.isCorrect ? 'green':'red'}">${l.user}</td><td style="color:green; font-weight:bold">${l.correct}</td><td style="text-align:right">${l.r}</td></tr>`;
+        });
+    }
 </script>
 </body>
 </html>
